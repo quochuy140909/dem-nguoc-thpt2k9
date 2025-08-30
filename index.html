@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đếm ngược ngày thi THPT 2K9</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #6dd5fa, #2980b9);
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+    #countdown {
+      font-size: 2em;
+      font-weight: bold;
+    }
+    .time-box {
+      display: inline-block;
+      margin: 10px;
+      padding: 20px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 15px;
+      min-width: 100px;
+    }
+    .label {
+      font-size: 0.7em;
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Đếm ngược đến kỳ thi THPTQG 2K9 🎓</h1>
+  <div id="countdown">
+    <div class="time-box"><span id="days">0</span><span class="label">Ngày</span></div>
+    <div class="time-box"><span id="hours">0</span><span class="label">Giờ</span></div>
+    <div class="time-box"><span id="minutes">0</span><span class="label">Phút</span></div>
+    <div class="time-box"><span id="seconds">0</span><span class="label">Giây</span></div>
+  </div>
+
+  <script>
+    // Ngày thi (có thể chỉnh lại khi có lịch chính thức)
+    const examDate = new Date("June 20, 2027 07:30:00").getTime();
+
+    const countdown = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = examDate - now;
+
+      if (distance <= 0) {
+        clearInterval(countdown);
+        document.getElementById("countdown").innerHTML = "Chúc 2K9 thi tốt! 💯🔥";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }, 1000);
+  </script>
+</body>
+</html>
